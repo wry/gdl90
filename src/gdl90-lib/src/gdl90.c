@@ -82,7 +82,7 @@ GDL90Result GDL90Message_init(GDL90Message *self, const uint8_t *data, const uin
     if (!self || !data || dataLength < 3) { return GDL90ResultFailure; }
 
     // unescape gdl90 message
-    for (uint16_t j = 1; j < dataLength-1; j++)
+    for (uint16_t j = 1; j < dataLength-1 && self->dataLength < (uint16_t)sizeof(self->data); j++)
     {
         uint8_t b = data[j] == GDL90_ESCAPEBYTE ? data[++j] ^ 0x20 : data[j];
         self->data[self->dataLength++] = b;
